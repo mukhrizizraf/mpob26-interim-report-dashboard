@@ -2,7 +2,7 @@
 // Same app.js, model.js, saved results and (Developer level) number card as the live studios, with a new look: the study
 // drawn as a 3D biodiesel plant (world.js), a Home show (hero.js) and the hooks that join them to the app (present.js).
 // Build the live studios first (they write data/*.json). Libraries: node make-libs.mjs.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
@@ -67,4 +67,14 @@ export function build(level) {
   return file;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) ['user', 'developer'].forEach(build);
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  for (const level of ['user', 'developer']) {
+    build(level);
+    const name = `MPOB_Mandate_Decision_Studio_${level}_level.html`;
+    const source = join(here, '..', name), destination = join(OUT_DIR, name);
+    if (source !== destination) {
+      copyFileSync(source, destination);
+      console.log(`Copied the matching original-motion ${level} dashboard to ${OUT_DIR}`);
+    }
+  }
+}
