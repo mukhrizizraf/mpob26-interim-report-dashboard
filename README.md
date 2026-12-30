@@ -18,3 +18,7 @@ The Developer level has the same steps as the User level, plus extra steps, deta
 - The **sun or moon** button at the top changes between day and night.
 
 It works best on a laptop in Microsoft Edge or Google Chrome. Each page is one file, so it also works without internet after you download it.
+
+## Presentation source
+
+`STUDIO_PRESENTATION/` contains the presentation design and builder. It reads the User and Developer studio sources and snapshot from 07; use the complete project or private web app to rebuild.
